@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpsBrain — Unit-3 Operations Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400..800;125,600..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F7F4; --grid:#E4E8E1; --ink:#16262E; --ink-soft:#4A5A62;
+    --steel:#3E6C8E; --orange:#E8630A; --green:#2E7D4F; --red:#B23A2F;
+    --plate:#FFFFFF; --line:#C9D1CC;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{
+    font-family:'Archivo',system-ui,sans-serif;color:var(--ink);
+    background:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                     linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px;
+    min-height:100vh;padding:20px;
+  }
+  /* ── engineering drawing title block ── */
+  .titleblock{
+    border:2px solid var(--ink);background:var(--plate);
+    display:grid;grid-template-columns:1fr auto auto auto;max-width:1200px;margin:0 auto 18px;
+  }
+  .titleblock>div{padding:10px 16px;border-left:1px solid var(--line)}
+  .titleblock>div:first-child{border-left:none}
+  .tb-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-soft)}
+  .tb-value{font-weight:700;font-size:15px;margin-top:2px}
+  h1{font-size:22px;font-weight:800;font-stretch:125%;letter-spacing:.01em}
+  h1 .dot{color:var(--orange)}
+  .subtitle{font-size:12px;color:var(--ink-soft);margin-top:2px}
+
+  .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}}
+
+  .panel{border:1.5px solid var(--ink);background:var(--plate);display:flex;flex-direction:column;min-height:200px}
+  .panel-head{border-bottom:1.5px solid var(--ink);padding:8px 14px;display:flex;
+    justify-content:space-between;align-items:center;background:var(--paper)}
+  .panel-head h2{font-size:12px;font-family:'IBM Plex Mono',monospace;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase}
+  .panel-body{padding:14px;overflow-y:auto;flex:1}
+
+  /* query row */
+  .qrow{display:flex;gap:8px;margin-bottom:10px}
+  input[type=text]{
+    flex:1;border:1.5px solid var(--ink);background:var(--plate);padding:11px 12px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink);outline:none}
+  input[type=text]:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,99,10,.15)}
+  button{
+    border:1.5px solid var(--ink);background:var(--ink);color:#fff;padding:11px 18px;
+    font-family:'Archivo';font-weight:700;font-size:13px;cursor:pointer;letter-spacing:.03em}
+  button:hover{background:var(--orange);border-color:var(--orange)}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+  button.secondary{background:var(--plate);color:var(--ink)}
+  button.secondary:hover{background:var(--orange);color:#fff}
+  .samples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .samples button{padding:5px 10px;font-size:11px;font-weight:500;background:var(--plate);
+    color:var(--ink-soft);border:1px solid var(--line)}
+  .samples button:hover{border-color:var(--orange);color:var(--orange);background:var(--plate)}
+
+  /* tag plates — the signature element */
+  .tag{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+    border:1.5px solid var(--ink);background:var(--plate);padding:2px 7px;margin:1px;
+    box-shadow:2px 2px 0 var(--grid);cursor:pointer;white-space:nowrap}
+  .tag:hover{border-color:var(--orange);color:var(--orange)}
+  .tag.equipment{border-color:var(--steel);color:var(--steel)}
+  .tag.standard,.tag.standard_clause{border-color:var(--orange);color:var(--orange)}
+  .tag.incident{border-color:var(--red);color:var(--red)}
+
+  .answer{font-size:14px;line-height:1.65}
+  .answer p{margin:0 0 10px}
+  .answer li{margin:0 0 6px 18px}
+  .answer code{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--paper);
+    padding:1px 4px;border:1px solid var(--line)}
+  .mode{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft)}
+
+  .cite{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+  .cite-item{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);
+    margin-bottom:4px;display:flex;gap:8px;align-items:baseline}
+  .cite-item .score{color:var(--orange);min-width:38px;text-align:right}
+
+  /* trace board */
+  .edge{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+  .rel{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;
+    color:var(--ink-soft);border-bottom:1px solid var(--line);padding:0 2px}
+  .rel-group{margin-bottom:14px}
+  .rel-group h3{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;
+    color:var(--orange);margin-bottom:6px;text-transform:uppercase}
+
+  /* compliance */
+  .verdict{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;
+    padding:1px 6px;border:1.5px solid}
+  .verdict.compliant{color:var(--green);border-color:var(--green)}
+  .verdict.non_compliant{color:var(--red);border-color:var(--red)}
+  .verdict.needs_review{color:var(--orange);border-color:var(--orange)}
+  .finding{border:1px solid var(--line);padding:8px 10px;margin-bottom:8px;font-size:12px}
+  .finding .fhead{display:flex;justify-content:space-between;margin-bottom:4px;align-items:center}
+  .finding .ev{color:var(--ink-soft);line-height:1.5}
+  .counts{display:flex;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;margin-bottom:12px}
+  .counts b{font-size:20px;display:block}
+  .counts .c-green b{color:var(--green)}.counts .c-red b{color:var(--red)}.counts .c-orange b{color:var(--orange)}
+
+  .empty{color:var(--ink-soft);font-size:13px;font-style:italic}
+  .spin{color:var(--orange);font-family:'IBM Plex Mono',monospace;font-size:12px}
+  footer{max-width:1200px;margin:14px auto 0;font-family:'IBM Plex Mono',monospace;
+    font-size:10px;color:var(--ink-soft);display:flex;justify-content:space-between}
+  @media (prefers-reduced-motion:no-preference){
+    .panel{transition:box-shadow .15s}.panel:hover{box-shadow:4px 4px 0 var(--grid)}
+  }
+</style>
+</head>
+<body>
+
+<header class="titleblock" role="banner">
+  <div>
+    <h1>OPSBRAIN<span class="dot">■</span></h1>
+    <div class="subtitle">Unified Asset &amp; Operations Intelligence</div>
+  </div>
+  <div><div class="tb-label">Facility</div><div class="tb-value">Sagarmala Petrochem</div></div>
+  <div><div class="tb-label">Unit</div><div class="tb-value">3 — CDU</div></div>
+  <div><div class="tb-label">Corpus</div><div class="tb-value" id="tb-stats">…</div></div>
+</header>
+
+<div class="wrap">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Ask the plant</h2><span class="mode" id="mode"></span>
+    </div>
+    <div class="panel-body">
+      <div class="qrow">
+        <input type="text" id="q" placeholder="Why did P-101A catch fire?" aria-label="Question">
+        <button id="ask">Ask</button>
+      </div>
+      <div class="samples" id="samples"></div>
+      <div id="answer" class="answer"><p class="empty">Ask about any equipment, incident, work order or standard. Answers cite source records.</p></div>
+      <div id="citations"></div>
+    </div>
+  </section>
+
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <section class="panel">
+      <div class="panel-head"><h2>Knowledge trace</h2><span class="mode" id="trace-of"></span></div>
+      <div class="panel-body" id="trace"><p class="empty">The causal neighborhood of your query appears here. Click any tag plate to pivot.</p></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Compliance agent</h2>
+        <button class="secondary" id="audit" style="padding:5px 12px;font-size:11px">Run PSV audit</button>
+      </div>
+      <div class="panel-body" id="compliance"><p class="empty">Audits PSV work orders against IS-SAF-012 §7.3 &amp; §7.5. Deterministic checks; LLM writes only the narrative.</p></div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <span>ET AI HACKATHON 2026 · PROBLEM 8 · PROTOTYPE</span>
+  <span id="foot-stats"></span>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const SAMPLES = [
+  "Why did P-101A catch fire?",
+  "Full maintenance history of E-204",
+  "What does IS-SAF-034 say about deferrals?",
+  "What went wrong with K-401?",
+  "Rules for hot work near hydrocarbon draining",
+];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+function mdlite(s){
+  s = esc(s)
+    .replace(/\[([A-Za-z0-9_.:-]+::[A-Za-z0-9-]+|[A-Z]+-\d{4}-\d+)\]/g,
+      (m,id)=>`<span class="tag" data-ent="${id.split("::")[0]}">${id}</span>`)
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+    .replace(/^\s*[-•]\s(.+)$/gm,"<li>$1</li>")
+    .replace(/\n{2,}/g,"</p><p>").replace(/\n/g,"<br>");
+  return "<p>"+s+"</p>";
+}
+
+function tagify(name,type){
+  return `<span class="tag ${type||""}" data-ent="${name}">${name}</span>`;
+}
+
+async function ask(q){
+  $("q").value = q;
+  $("answer").innerHTML = '<p class="spin">RETRIEVING ▸ SYNTHESIZING …</p>';
+  $("citations").innerHTML = ""; $("mode").textContent = "";
+  const res = await fetch("/api/ask",{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q})});
+  const d = await res.json();
+  $("answer").innerHTML = mdlite(d.answer);
+  $("mode").textContent = d.mode === "groq" ? "LLAMA-3.3-70B · GROQ" : "EXTRACTIVE MODE";
+  if(d.citations.length){
+    $("citations").innerHTML = '<div class="cite"><div class="tb-label" style="margin-bottom:6px">Sources ('+d.citations.length+')</div>'+
+      d.citations.map(c=>`<div class="cite-item"><span class="score">${c.score}</span>`+
+        `<span class="tag" data-ent="${c.chunk_id.split("::")[0]}">${c.chunk_id}</span>`+
+        `<span>${esc(c.heading)} · ${c.doc_type}</span></div>`).join("")+"</div>";
+  }
+  if(d.trace_entity) trace(d.trace_entity);
+}
+
+async function trace(ent){
+  $("trace-of").textContent = ent;
+  $("trace").innerHTML = '<p class="spin">TRACING …</p>';
+  const d = await (await fetch("/api/trace/"+encodeURIComponent(ent))).json();
+  if(!d.edges.length){$("trace").innerHTML='<p class="empty">No graph records for '+esc(ent)+'.</p>';return}
+  const byRel = {};
+  d.edges.forEach(e=>{(byRel[e.rel]=byRel[e.rel]||[]).push(e)});
+  $("trace").innerHTML = Object.entries(byRel).map(([rel,edges])=>
+    `<div class="rel-group"><h3>${rel} (${edges.length})</h3>`+
+    edges.slice(0,12).map(e=>`<div class="edge">${tagify(e.source,e.source_type)}`+
+      `<span class="rel">→</span>${tagify(e.target,e.target_type)}</div>`).join("")+
+    (edges.length>12?`<div class="empty">+${edges.length-12} more</div>`:"")+"</div>"
+  ).join("");
+}
+
+async function audit(){
+  $("compliance").innerHTML = '<p class="spin">AGENT ▸ GATHER ▸ CHECK ▸ JUDGE ▸ REPORT …</p>';
+  const d = await (await fetch("/api/compliance/psv")).json();
+  const c = d.counts;
+  let html = `<div class="counts">
+    <div class="c-green"><b>${c.compliant}</b>compliant</div>
+    <div class="c-red"><b>${c.non_compliant}</b>non-compliant</div>
+    <div class="c-orange"><b>${c.needs_review}</b>review</div>
+    <div><b>${d.audited}</b>audited</div></div>`;
+  if(d.summary) html += `<div class="answer" style="border:1px dashed var(--line);padding:10px;margin-bottom:10px">${mdlite(d.summary)}</div>`;
+  html += d.findings.map(f=>`<div class="finding">
+    <div class="fhead">${tagify(f.work_order_id)} ${tagify(f.equipment_tag,"equipment")}
+      <span class="verdict ${f.verdict}">${f.verdict.replace("_"," ").toUpperCase()}</span></div>
+    <div class="ev">${f.evidence.map(esc).join(" ")}</div></div>`).join("");
+  $("compliance").innerHTML = html;
+}
+
+document.addEventListener("click",e=>{
+  const t = e.target.closest(".tag");
+  if(t && t.dataset.ent) trace(t.dataset.ent);
+});
+$("ask").onclick = ()=>ask($("q").value.trim()||SAMPLES[0]);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")$("ask").click()});
+$("audit").onclick = audit;
+$("samples").innerHTML = SAMPLES.map(s=>`<button>${s}</button>`).join("");
+$("samples").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>ask(SAMPLES[i]));
+
+fetch("/api/stats").then(r=>r.json()).then(d=>{
+  const total = Object.values(d.corpus.by_doc_type).reduce((a,b)=>a+b,0);
+  $("tb-stats").textContent = `${total} chunks`;
+  $("foot-stats").textContent =
+    `GRAPH: ${d.graph.nodes} NODES / ${d.graph.edges} EDGES · CHUNKS: ${d.corpus.total_chunks}`;
+});
+</script>
+</body>
+</html>

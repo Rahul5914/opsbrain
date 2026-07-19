@@ -1,0 +1,41 @@
+inspection_id,date,equipment_tag,inspection_type,finding,result,inspector,reference_standard
+INSP-2025-533,2024-02-13,V-215,Visual + DPT,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,R. Sharma,IS-SAF-034
+INSP-2024-503,2024-02-15,P-101A,Vibration,"Bearing housing vibration rising trend, 4.1 mm/s RMS (limit 4.5 per IS-SAF-034); re-check in 4 weeks.",Monitor,A. Iyer,IS-SAF-034
+INSP-2024-512,2024-02-20,E-204,UT thickness,Localised thinning near tube-sheet; re-inspect in 6 months.,Monitor,S. Banerjee,IS-SAF-012
+INSP-2024-515,2024-02-21,GD-117,Visual + DPT,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,R. Sharma,IS-SAF-034
+INSP-2025-529,2024-02-27,GD-117,Thermography,Reading below retirement thickness; repair recommended per IS-SAF-012.,Reject,V. Reddy,IS-SAF-034
+INSP-2025-525,2024-03-03,P-101A,Vibration,Readings within acceptance criteria.,Acceptable,R. Sharma,API-570-equivalent
+INSP-2024-524,2024-03-25,PSV-3021,Thermography,Readings within acceptance criteria.,Acceptable,V. Reddy,IS-SAF-012
+INSP-2024-513,2024-04-06,C-301,Visual + DPT,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,S. Banerjee,API-570-equivalent
+INSP-2025-531,2024-05-15,C-301,Thermography,Reading below retirement thickness; repair recommended per IS-SAF-012.,Reject,R. Sharma,API-570-equivalent
+INSP-2024-519,2024-07-19,K-401,Visual + DPT,Readings within acceptance criteria.,Acceptable,P. Nair,API-570-equivalent
+INSP-2025-530,2024-08-22,K-401,UT thickness,Reading below retirement thickness; repair recommended per IS-SAF-012.,Reject,V. Reddy,API-570-equivalent
+INSP-2024-522,2024-09-04,V-215,Visual + DPT,Readings within acceptance criteria.,Acceptable,S. Banerjee,IS-SAF-034
+INSP-2025-539,2024-09-05,T-501,Thermography,Readings within acceptance criteria.,Acceptable,S. Banerjee,IS-SAF-034
+INSP-2025-527,2024-09-11,GD-117,Visual + DPT,Readings within acceptance criteria.,Acceptable,S. Banerjee,IS-SAF-012
+INSP-2024-501,2024-09-18,F-101,Vibration,Readings within acceptance criteria.,Acceptable,R. Sharma,IS-SAF-012
+INSP-2025-526,2024-10-02,E-204,Vibration,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,V. Reddy,IS-SAF-012
+INSP-2024-509,2024-10-23,T-501,Vibration,Readings within acceptance criteria.,Acceptable,P. Nair,IS-SAF-034
+INSP-2024-511,2024-11-05,C-301,Thermography,Readings within acceptance criteria.,Acceptable,P. Nair,IS-SAF-012
+INSP-2024-510,2024-11-08,C-301,Visual + DPT,Readings within acceptance criteria.,Acceptable,V. Reddy,IS-SAF-034
+INSP-2024-500,2024-11-17,P-101B,Thermography,Readings within acceptance criteria.,Acceptable,A. Iyer,API-570-equivalent
+INSP-2025-538,2025-01-10,K-401,UT thickness,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,S. Banerjee,IS-SAF-012
+INSP-2025-532,2025-01-21,P-101A,Visual + DPT,Readings within acceptance criteria.,Acceptable,R. Sharma,API-570-equivalent
+INSP-2024-516,2025-03-06,F-101,Visual + DPT,Reading below retirement thickness; repair recommended per IS-SAF-012.,Reject,V. Reddy,API-570-equivalent
+INSP-2024-520,2025-03-10,P-101A,UT thickness,Readings within acceptance criteria.,Acceptable,V. Reddy,IS-SAF-034
+INSP-2024-514,2025-04-01,T-501,UT thickness,Readings within acceptance criteria.,Acceptable,M. Khan,IS-SAF-034
+INSP-2024-523,2025-04-07,F-101,Thermography,Readings within acceptance criteria.,Acceptable,M. Khan,IS-SAF-012
+INSP-2024-508,2025-04-12,PSV-3021,Visual + DPT,Readings within acceptance criteria.,Acceptable,V. Reddy,IS-SAF-034
+INSP-2025-536,2025-04-22,T-501,Thermography,Readings within acceptance criteria.,Acceptable,A. Iyer,IS-SAF-012
+INSP-2025-537,2025-05-07,F-101,Vibration,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,P. Nair,API-570-equivalent
+INSP-2024-506,2025-05-13,P-101B,Vibration,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,V. Reddy,API-570-equivalent
+INSP-2024-521,2025-05-18,E-204,Vibration,Readings within acceptance criteria.,Acceptable,S. Banerjee,IS-SAF-034
+INSP-2024-502,2025-06-01,C-301,UT thickness,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,M. Khan,API-570-equivalent
+INSP-2024-518,2025-06-12,K-401,UT thickness,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,S. Banerjee,API-570-equivalent
+INSP-2024-505,2025-07-15,E-204,Visual + DPT,Readings within acceptance criteria.,Acceptable,P. Nair,IS-SAF-012
+INSP-2024-507,2025-10-02,PSV-3021,Thermography,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,P. Nair,API-570-equivalent
+INSP-2024-517,2025-10-10,PSV-3021,Vibration,Localised thinning near nozzle N2; re-inspect in 6 months.,Monitor,A. Iyer,IS-SAF-034
+INSP-2025-528,2025-10-14,GD-117,UT thickness,Readings within acceptance criteria.,Acceptable,S. Banerjee,IS-SAF-012
+INSP-2025-534,2025-11-12,V-215,Visual + DPT,Readings within acceptance criteria.,Acceptable,M. Khan,IS-SAF-012
+INSP-2025-535,2025-11-28,PSV-3021,Thermography,Reading below retirement thickness; repair recommended per IS-SAF-012.,Reject,P. Nair,IS-SAF-034
+INSP-2024-504,2025-12-03,E-204,UT thickness,Readings within acceptance criteria.,Acceptable,M. Khan,IS-SAF-012
